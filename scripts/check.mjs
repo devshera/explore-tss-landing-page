@@ -14,6 +14,7 @@ for (const match of html.matchAll(/(?:href|src)="\.\/([^"]+)"/g)) {
 for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(match[1]), `Missing anchor: ${match[1]}`);
 assert.match(html, /data-layout="\{'id':'INLINE'\}"/);
 assert.match(html, /data-form-id="ohTrjN49w9f8qJ3mv5ea"/);
+assert.match(html, /<iframe[^>]*\scredentialless[\s>]/, "The form iframe needs credentialless (prevents the resume dialog)");
 assert.match(html, /name="viewport"/);
 const expected = ['United Kingdom (UK)', 'United States of America (USA)', 'Canada', 'Australia', 'New Zealand', 'Malaysia', 'Cyprus', 'Hungary', 'South Korea', 'Japan'];
 const labels = [...html.matchAll(/name="destination" value="([^"]+)" data-label="([^"]+)"/g)];

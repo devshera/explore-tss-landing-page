@@ -5,6 +5,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.3.0] - 2026-12-05
+
+### Fixed
+- The "Submission in progress - Continue / Start over" dialog (dimmed form with a see-through popup) no longer appears on the page. Cause: preselecting a destination made LeadConnector save "unfinished progress" in the visitor's browser, and every later load or destination change showed its resume dialog. The form iframe now carries the `credentialless` attribute, so Chrome gives the form a temporary, empty storage area and nothing is remembered between visits. Tested in Chrome 158: repeat visits and all 10 destination picks show no dialog (previously 9 of 10 picks did), all 10 still preselect correctly, UTM tags survive.
+
+### Changed
+- Destination picker logic (`app.js`): the first pick loads the form in place; later picks reload the page with `?destination=<slug>#destination-picker` (Chrome shares the temporary storage across a page session, so a reload is what gives a clean slate). Existing UTM parameters are kept.
+- Browsers without `credentialless` (Safari, Firefox) cannot be protected this way, so there the page never preselects: choosing a card scrolls to the form and tells the visitor to pick the destination in the form's own "Choose Your Destinations" field. This also means they never get the dialog from the preselect.
+- `npm run check` asserts the `credentialless` attribute. Cache-busting strings bumped to `?v=1.3.0`.
+
+### Notes
+- Not verified end to end: submitting a lead from the credentialless frame. A headless test could not complete a submission (identical with and without the change; the form's bot check does not run there), and no real lead was sent. Submit one clearly labelled test lead from real Chrome before uploading to production, and confirm it arrives in the CRM with the destination.
+- Rollback: the v1.2.0 deploy package (`explore-tss-deploy-v1.2.0.zip`) is the previous build.
+- A visitor who typed into the form and left may still see LeadConnector's dialog in browsers without `credentialless`. Turning off the form's save-progress setting in LeadConnector removes it everywhere; `integration/leadconnector-resume-dialog.css` restyles it.
+
 ## [1.2.1] - 2026-12-05
 
 ### Added

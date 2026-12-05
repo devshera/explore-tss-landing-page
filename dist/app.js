@@ -28,30 +28,71 @@
   const defaultHint = hint.textContent;
   const options = [...picker.querySelectorAll('input[name="destination"]')];
 
+  // Why this is more involved than setting iframe.src:
+  // A preselected value makes LeadConnector save "unfinished progress" in the
+  // visitor's browser, and the next load then shows its "Submission in progress -
+  // Continue / Start over" dialog. The iframe carries the `credentialless`
+  // attribute, which gives the form a temporary, empty storage area, so nothing
+  // is remembered between visits. Chrome shares that temporary area across the
+  // whole page session, so a second preselected load in the same session would
+  // still see the first one's progress; for that case the page itself is reloaded
+  // (a new session). Browsers without `credentialless` (Safari, Firefox) cannot
+  // be protected this way, so they never preselect and the visitor picks the
+  // destination in the form's own dropdown.
+  const canPreselect = 'credentialless' in HTMLIFrameElement.prototype && form.hasAttribute('credentialless');
+  let loadedWithDestination = false;
+
   function urlFor(label) {
     const url = new URL(baseUrl);
-    if (label) url.searchParams.set(destinationKey, label);
+    if (label && canPreselect) url.searchParams.set(destinationKey, label);
     return url.href;
   }
 
-  function applyDestination(option, { reload }) {
+  function describe(option) {
+    if (!option) return defaultHint;
+    return canPreselect
+      ? `${option.dataset.label} is preselected in the form below. You can still change it there.`
+      : `You selected ${option.dataset.label}. Please choose it in the "Choose Your Destinations" field below.`;
+  }
+
+  function showForm() {
+    shell.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function reloadPageWith(option) {
+    const params = new URLSearchParams(window.location.search);
+    params.set('destination', option.value);
+    window.location.assign(`${window.location.pathname}?${params.toString()}#destination-picker`);
+  }
+
+  function applyInitial(option) {
+    hint.textContent = describe(option);
     const url = urlFor(option ? option.dataset.label : '');
-    hint.textContent = option ? `${option.dataset.label} is preselected in the form below. You can still change it there.` : defaultHint;
     directLink.href = url;
-    if (url === form.src) return;
-    if (reload) showLoading();
+    if (url !== form.src) form.src = url;
+    loadedWithDestination = Boolean(option && canPreselect);
+  }
+
+  function choose(option) {
+    hint.textContent = describe(option);
+    if (!canPreselect) { showForm(); return; }
+    if (loadedWithDestination) { reloadPageWith(option); return; }
+    const url = urlFor(option.dataset.label);
+    directLink.href = url;
+    showLoading();
     form.src = url;
+    loadedWithDestination = true;
   }
 
   // Campaign deep link: /explore-tss/?destination=canada preselects Canada.
   const requested = pageParams.get('destination');
   const initial = options.find((option) => option.value === requested);
   if (initial) initial.checked = true;
-  applyDestination(initial || null, { reload: false });
+  applyInitial(initial || null);
 
   picker.addEventListener('change', (event) => {
     const option = options.find((candidate) => candidate === event.target);
-    if (option) applyDestination(option, { reload: true });
+    if (option) choose(option);
   });
 
   function showLoading() {
