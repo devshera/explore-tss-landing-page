@@ -5,6 +5,22 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.4.0] - 2026-12-05
+
+### Changed
+- Redesigned hero. The small flat lavender strip is replaced by a deep-purple brand banner: TSS logo on a white disc with the company name, a "Study abroad consultancy" eyebrow, a large "Study Abroad" headline, "Your Next Step to a Global Career!", three translucent benefit chips (10 Destinations, Visa Support, End-to-End Help), and the 10 destination flags in a staggered two-row layout over faint globe line-art.
+- Responsive: desktop and wide tablet (861px and up) put the copy on the left and the flags on the right; at 860px and below the hero stacks and the flags become one row of ten; on phones the flags shrink to a compact strip so the destination picker stays close to the top. Checked at 1440, 1000, 900, 768, 390 and 360px: no horizontal scroll, headline on one line, all flags loaded.
+- `assets/globe.svg` redrawn in white line-art for the dark hero (it was purple for the old light banner). The form card now overlaps the hero by 28px (was 14px).
+- Cache-busting strings bumped to `?v=1.4.0`.
+
+### Removed
+- Old hero CSS (`.reference-banner`, `.banner-skyline`, `.banner-copy` and their breakpoint rules).
+
+### Notes
+- Copy is unchanged apart from the new eyebrow line "Study abroad consultancy" (wording taken from the TSS brief). No statistics or claims were added.
+- Hero flags are decorative and hidden from assistive technology (`aria-hidden`); the destination cards below carry the accessible names.
+- Picker, form preselect and the `credentialless` resume-dialog fix were re-tested after the change (3 picks, 0 dialogs, no console errors).
+
 ## [1.3.0] - 2026-12-05
 
 ### Fixed

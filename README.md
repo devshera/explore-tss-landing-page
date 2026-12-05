@@ -38,10 +38,10 @@ Upload the **contents** of `dist/` into the site's `explore-tss/` directory, so 
 
 ## Files
 
-- `dist/index.html` — copy, destination picker, metadata, form embed.
+- `dist/index.html` — hero, copy, destination picker, metadata, form embed.
 - `dist/styles.css`, `dist/noscript.css` — responsive styling; the second hides the picker when JavaScript is off.
 - `dist/app.js` — destination picker and prefill, campaign parameters, embed readiness and slow-load fallback.
-- `dist/assets/` — transparent TSS logo (192/64 px), opaque `apple-touch-icon.png` (180 px, also the `og:image`), the decorative `globe.svg`, and `flags/` (10 country flag SVGs from flag-icons, MIT; licence included).
+- `dist/assets/` — transparent TSS logo (192/64 px), opaque `apple-touch-icon.png` (180 px, also the `og:image`), the decorative white line-art `globe.svg` (hero background), and `flags/` (10 country flag SVGs from flag-icons, MIT; licence included).
 - `dist/_headers`, `dist/.htaccess` — host security/caching configuration.
 - `integration/` — LeadConnector notes and CSS. `leadconnector-resume-dialog.css` styles the form's "Submission in progress" dialog (paste into the form's Custom CSS); the older reference CSS and setup notes are from the Malaysia era.
 - `qa/` — earlier Malaysia-version screenshots and verification notes, kept for history.
