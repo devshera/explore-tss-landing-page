@@ -34,12 +34,12 @@ a:focus-visible{outline:3px solid #8e56c2;outline-offset:4px;border-radius:3px}
 .destination-option{position:relative;display:block;cursor:pointer}
 .destination-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .destination-card{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;background:#fff;border:1.5px solid var(--border);border-radius:12px;transition:border-color .15s,background-color .15s,box-shadow .15s}
-.destination-code{flex:none;display:grid;place-items:center;min-width:38px;height:38px;padding:0 4px;border-radius:50%;background:#f1eafb;color:var(--purple);font-size:12px;font-weight:700;letter-spacing:.2px}
+.destination-flag{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover;background:#f1eafb;box-shadow:0 0 0 1px #10132f1f}
 .destination-name{font-size:15px;font-weight:600;line-height:1.2}
 .destination-option:hover .destination-card{border-color:#b99be0;background:#faf7ff}
 .destination-option input:focus-visible+.destination-card{outline:3px solid #8e56c2;outline-offset:2px}
 .destination-option input:checked+.destination-card{border-color:var(--purple);background:linear-gradient(#7945c5,#4b2188);color:#fff;box-shadow:0 2px 8px #5825a340}
-.destination-option input:checked+.destination-card .destination-code{background:#fff;color:var(--purple)}
+.destination-option input:checked+.destination-card .destination-flag{box-shadow:0 0 0 2px #fff}
 .form-shell{position:relative;min-height:300px;padding-top:6px}
 .lead-form{display:block;width:100%;height:1138px;min-width:0;border:0;border-radius:10px;background:transparent}
 .form-loading{position:absolute;top:20px;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;padding:20px 10px;background:#fff;color:var(--muted);font-size:13px;pointer-events:none}
@@ -108,7 +108,7 @@ a:focus-visible{outline:3px solid #8e56c2;outline-offset:4px;border-radius:3px}
   .benefit-strip{gap:5px;font-size:8.5px}
   .application-card{padding-inline:15px}
   .destination-name{font-size:13px}
-  .destination-code{min-width:34px;height:34px;font-size:11px}
+  .destination-flag{width:34px;height:34px}
   .application-heading h2{font-size:24px}
   .application-heading>p{font-size:16px}
 }

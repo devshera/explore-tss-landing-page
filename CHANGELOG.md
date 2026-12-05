@@ -5,12 +5,24 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.2.0] - 2026-12-05
+
+### Added
+- Country flag on each of the 10 destination cards (UK, USA, Canada, Australia, New Zealand, Malaysia, Cyprus, Hungary, South Korea, Japan), shown as a circular badge that replaces the earlier two-letter code badges. Flags are SVG files in `dist/assets/flags/` (about 13 KB in total) because Windows does not render flag emoji. They are decorative (`alt=""`); the country name remains the accessible label.
+- Flag artwork from flag-icons 7.6.0 (MIT licence). The licence text and a source note are shipped in `dist/assets/flags/`.
+
+### Changed
+- Cache-busting strings on `styles.css`, `app.js` and `noscript.css` bumped to `?v=1.2.0`.
+
+### Fixed
+- The 1.1.1 entry below lost its backticked file names when it was first written; the text is corrected here (the 1.1.1 tag itself is unchanged).
+
 ## [1.1.1] - 2026-12-05
 
 ### Changed
-- Transparent TSS logo.  and  are regenerated from the supplied 5001x5000 transparent PNG (RGBA, transparent outside and inside the ring), replacing the old versions that had an opaque white square background. The logo now blends into the banner gradient.
-- Added  (180x180, white background) because iOS fills transparency with black on home-screen icons;  and  now use it so link previews also get a clean opaque logo.
--  cache-busting added to the logo, favicon and touch-icon URLs so browsers and Cloudflare fetch the new images.
+- Transparent TSS logo. `tss-logo-192.png` and `tss-logo-64.png` are regenerated from the supplied 5001x5000 transparent PNG (RGBA, transparent outside and inside the ring), replacing the old versions that had an opaque white square background. The logo now blends into the banner gradient.
+- Added `assets/apple-touch-icon.png` (180x180, white background) because iOS fills transparency with black on home-screen icons; `apple-touch-icon` and `og:image` now use it so link previews also get a clean opaque logo.
+- `?v=1.1.1` cache-busting added to the logo, favicon and touch-icon URLs so browsers and Cloudflare fetch the new images.
 
 ## [1.1.0] - 2026-12-05
 
