@@ -1,0 +1,26 @@
+Options -Indexes
+DirectoryIndex index.html
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://link.msgsndr.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://stcdn.leadconnectorhq.com https://images.leadconnectorhq.com; font-src 'self'; connect-src 'self' https://*.leadconnectorhq.com https://*.msgsndr.com; frame-src https://api.leadconnectorhq.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.leadconnectorhq.com; frame-ancestors 'self' https://tftss.com https://www.tftss.com"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 day"
+  ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+
+<FilesMatch "^(?:\.|_headers$)">
+  Require all denied
+</FilesMatch>

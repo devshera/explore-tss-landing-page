@@ -1,0 +1,12 @@
+{
+  "name": "tss-study-malaysia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fast, responsive Malaysia study campaign landing page for Transfotech Student Services",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs && node --check dist/app.js && node scripts/check.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
