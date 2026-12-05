@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200" fill="none" aria-hidden="true">
+  <g stroke="#5825a3" stroke-opacity=".28" stroke-width="1.2">
+    <circle cx="290" cy="100" r="92"/>
+    <ellipse cx="290" cy="100" rx="92" ry="34"/>
+    <ellipse cx="290" cy="100" rx="92" ry="64"/>
+    <ellipse cx="290" cy="100" rx="34" ry="92"/>
+    <ellipse cx="290" cy="100" rx="64" ry="92"/>
+    <line x1="290" y1="8" x2="290" y2="192"/>
+    <line x1="198" y1="100" x2="382" y2="100"/>
+  </g>
+  <g stroke="#7945c5" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="3 4">
+    <path d="M232 62C262 28 318 28 346 66"/>
+    <path d="M232 62C250 120 300 150 340 128"/>
+    <path d="M346 66C372 96 366 112 340 128"/>
+  </g>
+  <g fill="#5825a3">
+    <circle cx="232" cy="62" r="4.5"/>
+    <circle cx="346" cy="66" r="4.5"/>
+    <circle cx="340" cy="128" r="4.5"/>
+    <circle cx="276" cy="40" r="3" fill-opacity=".6"/>
+    <circle cx="300" cy="150" r="3" fill-opacity=".6"/>
+    <circle cx="258" cy="112" r="3" fill-opacity=".6"/>
+    <circle cx="322" cy="92" r="3" fill-opacity=".6"/>
+  </g>
+</svg>

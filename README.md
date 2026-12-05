@@ -1,60 +1,47 @@
-# TSS — Study in Malaysia
+# TSS — Explore TSS (Study Abroad)
 
-A buildless, mobile-responsive campaign landing page using the supplied TSS logo, reference skyline, and the live LeadConnector form. No package installation or build is required. Deploy only `dist/`.
+A buildless, mobile-responsive campaign landing page for Transfotech Student Services (TSS). It presents all ten study destinations — United Kingdom, United States, Canada, Australia, New Zealand, Malaysia, Cyprus, Hungary, South Korea and Japan — above the live LeadConnector (GHL) enquiry form. Live at https://tftss.com/explore-tss/.
 
-## Reference layout
-
-The current page follows the original supplied image: a narrow Malaysia banner above one large rounded form card, the same heading and introduction, a lavender divider, and bottom waves. It uses normal page scrolling on desktop and mobile so the entire live form remains accessible. This replaces the earlier side-by-side viewport design.
-
-Per the final instruction, the existing GHL (LeadConnector) form is used as-is. Its fields, internal styling, validation, consent, and submission behavior stay managed by GHL. The page around it follows the supplied image. No form-editor access or custom field styling is required. Earlier optional form-customization files remain in the workspace for reference but are excluded from the current delivery package.
+Current version: see [CHANGELOG.md](CHANGELOG.md). Every change gets a changelog entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag.
 
 ## Preview
 
-Requires Node.js 20 or later.
+Requires Node.js 20 or later. No packages to install.
 
 ```sh
-npm run dev
+npm run dev      # http://127.0.0.1:4173
+npm run check    # syntax, assets, anchors, 10-destination/label match, canonical, CSP
 ```
 
-Open http://127.0.0.1:4173. Run `npm run check` for syntax and asset/integration checks.
+## Deploy (cPanel)
 
-## Connect to tftss.com
+Upload the **contents** of `dist/` into the site's `explore-tss/` directory, so that `index.html` and `.htaccess` sit directly inside it (not in a nested `dist/` folder). `_headers` is for Cloudflare Pages/Netlify only and is not needed on cPanel. Then purge Cloudflare and check the live URL.
 
-1. Upload the **contents** of `dist/` into a `study-in-malaysia/` directory on the existing website's HTTPS host. The page uses relative asset paths and works in a subdirectory. Keep the existing main website intact.
-2. The canonical URL, `og:url`, and `og:image` in `dist/index.html` are prepared for `https://tftss.com/study-in-malaysia/` and its `/assets/tss-logo-192.png` image. Update these three values if you choose another final address. This URL is the intended destination, not a claim that production deployment has happened.
-3. On Apache, include the supplied `.htaccess` and confirm `mod_headers`, `mod_expires`, and `mod_deflate` are available. If your WordPress host intercepts the directory, have the host exclude the real static directory from its front-controller rewrite. On Cloudflare Pages or Netlify, the supplied `_headers` file supplies security and caching headers. On Nginx or another host, translate these headers into that host's configuration.
-4. Confirm HTTPS, the effective response headers, mobile form layout, and the form's success screen on the **final host**. Add a link from the main website and use the final public URL for Meta ads. A Sites project was reserved, but source upload was blocked by automatic approval review, so it is not published. An approved Sites preview would remain private until public access is explicitly configured.
+## Destinations and the form
 
-No DNS, WordPress, or production tftss.com settings were changed by this project.
-
-## Form and campaign integration
-
-- Live form ID: `ohTrjN49w9f8qJ3mv5ea`.
-- Uses the official `https://link.msgsndr.com/js/form_embed.js` with the layout changed from `STICKY_SIDEBAR` to `INLINE`, so the form is the central page content. Provider-managed automatic resizing remains enabled.
-- The form fields, wording, colors, validation, spam protection, consent wording, notifications, and submission/success behavior are controlled in LeadConnector. They cannot be restyled from this page across the iframe origin boundary. Edit them in the existing LeadConnector form builder if needed.
-- The live form includes education, passing year, IELTS status, full name, age, phone, email, city, and a contact-consent checkbox. No duplicate local form or local lead database is created.
-- `app.js` adds `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `utm_id`, and `fbclid` to the iframe URL and direct-form fallback. Values are length-limited and URL-encoded. The official provider script also handles campaign/session attribution; verify attribution in the actual CRM before launching ads.
-- Example campaign URL: `https://tftss.com/study-in-malaysia/?utm_source=facebook&utm_medium=paid_social&utm_campaign=malaysia_masters&utm_content=creative_a`.
-- No Meta Pixel ID was supplied, so no pixel or conversion event is fabricated. Configure consent and conversion tracking in your existing LeadConnector/Meta setup. A frame load or CTA click must not be reported as a submitted lead.
-- A fallback link remains available if an ad blocker or slow connection prevents the embed from loading. Loading readiness checks validate the message origin and exact iframe window.
-- No live lead was submitted during development. Before advertising, submit a clearly labeled test lead yourself and verify CRM receipt, routing, consent, attribution, and the confirmation experience.
+- The form is the LeadConnector form ID `ohTrjN49w9f8qJ3mv5ea` (named "Explore TSS"). It has a required **Choose Your Destinations** dropdown with the ten options, mapped to the CRM field `contact.choose_your_destinations`.
+- The page shows the same ten destinations as selectable cards. Choosing one reloads the form with that option preselected, using the dropdown's query key **`single_dropdown_5cla`**. The value must match the dropdown option label exactly; `data-label` on each radio in `dist/index.html` holds the exact label, and `npm run check` verifies all ten.
+- The visitor can still change the destination inside the form; the form's dropdown is the source of truth for the lead.
+- Campaign deep links preselect a destination with `?destination=<slug>`. Slugs: `uk`, `usa`, `canada`, `australia`, `new-zealand`, `malaysia`, `cyprus`, `hungary`, `south-korea`, `japan`. Example: `https://tftss.com/explore-tss/?destination=canada&utm_source=facebook&utm_medium=paid_social&utm_campaign=study_canada`.
+- If a dropdown option is renamed or added in LeadConnector, update the matching `data-label` (and the list in `scripts/check.mjs`). If the dropdown field is recreated, its query key changes — update `destinationKey` in `dist/app.js`.
+- `app.js` forwards `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `utm_id` and `fbclid` into the iframe URL and the fallback link. Verify attribution in the CRM before launching ads. No Meta Pixel is installed.
+- Field layout, validation, consent wording and the success screen are controlled in LeadConnector and cannot be styled from this page. See `integration/LEADCONNECTOR-SETUP.md`.
 
 ## Security and performance
 
-- Static delivery: no server-side form endpoint, secrets, dependency bundle, framework, web fonts, or local lead storage.
-- Same HTTPS form URL supplied by the user. The iframe is sandboxed with the permissions needed for scripts, form submission, and separate-window links. Top-level navigation, camera, microphone, geolocation, and payment are not granted.
-- CSP restricts parent-page scripts to this origin and the official embed origin, and frames to the supplied form origin. Inline styles are permitted because the official embed dynamically writes layout styles; inline scripts and eval are not allowed.
-- Referrer Policy, MIME sniffing protection, Permissions Policy, and HTTPS-only HSTS are included. `frame-ancestors` permits the page to be embedded only by its own origin and `tftss.com`/`www.tftss.com`. HTTP response headers must be enabled by the selected production host; configuration files alone do not prove production security.
-- The local server binds only to `127.0.0.1`, serves only `dist/`, blocks dotfiles and the header configuration file, and accepts GET/HEAD requests only. It is a preview server, not a production TLS host.
-- The logo is reduced from the supplied 5001px image to 192px/64px assets. The skyline is cropped from the supplied reference. All first-party assets are local, and system fonts avoid a font download. The third-party form's scripts, fonts, cookies, network performance, and security remain controlled by LeadConnector.
-- Do not add a fabricated security badge or promise guaranteed admission/visa approval. These decisions belong to the university and relevant authorities.
+- Static delivery: no server-side endpoint, secrets, dependencies, web fonts, or local lead storage.
+- The iframe is sandboxed to scripts, forms, same-origin and popups. CSP limits scripts to this origin and `link.msgsndr.com`, and frames to `api.leadconnectorhq.com`. No inline scripts or eval.
+- `.htaccess` (Apache) and `_headers` (Cloudflare/Netlify) set CSP, Referrer-Policy, nosniff, Permissions-Policy, HSTS and caching; `.htaccess` also denies dotfiles and `_headers`. Headers only apply if the host enables them — verify on the live URL.
+- The local preview server binds to `127.0.0.1`, serves only `dist/`, and accepts GET/HEAD only.
+- Do not add guaranteed-admission or visa-approval claims, rankings, costs or per-country statistics unless TSS supplies and approves them.
 
 ## Files
 
-- `dist/index.html`: copy, layout, metadata, and form.
-- `dist/styles.css`: responsive styling, keyboard focus, reduced-motion support.
-- `dist/app.js`: campaign parameters, embed readiness/fallback, current year.
-- `dist/assets/`: optimized supplied brand and skyline assets.
-- `dist/_headers`, `dist/.htaccess`: supported static-host security/caching configuration.
-- `.openai/hosting.json`: Sites project identity and static output directory.
-- `server.mjs`: dependency-free local preview server.
+- `dist/index.html` — copy, destination picker, metadata, form embed.
+- `dist/styles.css`, `dist/noscript.css` — responsive styling; the second hides the picker when JavaScript is off.
+- `dist/app.js` — destination picker and prefill, campaign parameters, embed readiness and slow-load fallback.
+- `dist/assets/` — TSS logo (192/64 px) and the decorative `globe.svg`.
+- `dist/_headers`, `dist/.htaccess` — host security/caching configuration.
+- `integration/` — LeadConnector notes and reference CSS (older, Malaysia-era; see the note at the top of the setup file).
+- `qa/` — earlier Malaysia-version screenshots and verification notes, kept for history.
+- `server.mjs`, `scripts/check.mjs` — preview server and checks.

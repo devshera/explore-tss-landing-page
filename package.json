@@ -1,8 +1,8 @@
 {
   "name": "explore-tss-landing-page",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Fast, responsive Malaysia study campaign landing page for Transfotech Student Services",
+  "description": "Fast, responsive multi-destination study-abroad landing page for Transfotech Student Services",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",

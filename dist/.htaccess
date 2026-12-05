@@ -13,6 +13,7 @@ DirectoryIndex index.html
   ExpiresActive On
   ExpiresByType image/png "access plus 1 day"
   ExpiresByType image/jpeg "access plus 1 day"
+  ExpiresByType image/svg+xml "access plus 1 day"
   ExpiresByType text/css "access plus 1 hour"
   ExpiresByType application/javascript "access plus 1 hour"
 </IfModule>

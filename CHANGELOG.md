@@ -5,6 +5,28 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.1.0] - 2026-12-05
+
+### Added
+- Multi-destination landing page. All 10 study destinations are selectable on the page: United Kingdom (UK), United States of America (USA), Canada, Australia, New Zealand, Malaysia, Cyprus, Hungary, South Korea, Japan.
+- Destination picker (accessible radio group, keyboard focus, 5 columns desktop / 2 columns mobile). Choosing a destination preselects it in the LeadConnector form's required "Choose Your Destinations" dropdown via query key `single_dropdown_5cla` (all 10 verified in Chrome against the live form).
+- Campaign deep links: `?destination=<slug>` preselects a destination (e.g. `?destination=canada`).
+- Generic `assets/globe.svg` banner artwork and `noscript.css` (hides the picker when JavaScript is off).
+- `npm run check` now verifies the 10 destinations match the form's option labels exactly, plus the canonical URL.
+
+### Changed
+- Copy is no longer Malaysia-specific: banner "Study Abroad", strip "10 Destinations · Visa Support · End-to-End Help", heading "Study Abroad With Full Support", intro lists the 10 destinations; page title, meta description, Open Graph text and iframe title updated.
+- Canonical, `og:url` and `og:image` now point to `https://tftss.com/explore-tss/` (were `/study-in-malaysia/`).
+- `?v=1.1.0` cache-busting added to the CSS/JS links. `.htaccess` now caches SVG for a day.
+- README and LeadConnector setup notes rewritten for the multi-destination page; deploy instructions now state that `.htaccess` must sit at the top of `explore-tss/`.
+
+### Removed
+- `assets/malaysia-skyline.jpg` (Malaysia-only artwork).
+
+### Notes
+- The form's dropdown remains the source of truth for the lead; the picker only preselects it. Changing the picker after typing reloads the form, so visitors choose first.
+- LeadConnector may show its own "Submission in progress — Continue / Start over" prompt to a returning visitor who left a partly completed form.
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

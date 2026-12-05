@@ -13,13 +13,55 @@
   // or create a tracking/pixel cookie on this page.
   const campaignKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid'];
   const pageParams = new URLSearchParams(window.location.search);
-  const formUrl = new URL(form.src);
+  const baseUrl = new URL(form.src);
   for (const key of campaignKeys) {
     const value = pageParams.get(key);
-    if (value && value.length <= 500) formUrl.searchParams.set(key, value);
+    if (value && value.length <= 500) baseUrl.searchParams.set(key, value);
   }
-  if (formUrl.href !== form.src) form.src = formUrl.href;
-  directLink.href = formUrl.href;
+
+  // The LeadConnector form has a required "Choose Your Destinations" dropdown.
+  // Its query key is single_dropdown_5cla; the value must equal an option label
+  // exactly, which is why each radio carries the form's label in data-label.
+  const destinationKey = 'single_dropdown_5cla';
+  const picker = document.getElementById('destination-picker');
+  const hint = document.getElementById('destination-hint');
+  const defaultHint = hint.textContent;
+  const options = [...picker.querySelectorAll('input[name="destination"]')];
+
+  function urlFor(label) {
+    const url = new URL(baseUrl);
+    if (label) url.searchParams.set(destinationKey, label);
+    return url.href;
+  }
+
+  function applyDestination(option, { reload }) {
+    const url = urlFor(option ? option.dataset.label : '');
+    hint.textContent = option ? `${option.dataset.label} is preselected in the form below. You can still change it there.` : defaultHint;
+    directLink.href = url;
+    if (url === form.src) return;
+    if (reload) showLoading();
+    form.src = url;
+  }
+
+  // Campaign deep link: /explore-tss/?destination=canada preselects Canada.
+  const requested = pageParams.get('destination');
+  const initial = options.find((option) => option.value === requested);
+  if (initial) initial.checked = true;
+  applyDestination(initial || null, { reload: false });
+
+  picker.addEventListener('change', (event) => {
+    const option = options.find((candidate) => candidate === event.target);
+    if (option) applyDestination(option, { reload: true });
+  });
+
+  function showLoading() {
+    ready = false;
+    loading.hidden = false;
+    shell.setAttribute('aria-busy', 'true');
+    shell.classList.remove('is-delayed');
+    loading.querySelector('span:last-child').textContent = 'Loading your application form…';
+    armSlowLoadNotice();
+  }
 
   function markReady() {
     ready = true;
@@ -37,12 +79,17 @@
     if (typeof event.data === 'string' && event.data.startsWith('[iFrameSizer]')) markReady();
   });
 
-  window.setTimeout(() => {
-    if (ready) return;
-    shell.classList.add('is-delayed');
-    shell.setAttribute('aria-busy', 'false');
-    loading.querySelector('span:last-child').textContent = 'The form is taking a little longer to load. You can also open it using the link below.';
-    help.textContent = 'Form not showing?';
-  }, 15000);
+  let slowTimer;
+  function armSlowLoadNotice() {
+    window.clearTimeout(slowTimer);
+    slowTimer = window.setTimeout(() => {
+      if (ready) return;
+      shell.classList.add('is-delayed');
+      shell.setAttribute('aria-busy', 'false');
+      loading.querySelector('span:last-child').textContent = 'The form is taking a little longer to load. You can also open it using the link below.';
+      help.textContent = 'Form not showing?';
+    }, 15000);
+  }
+  armSlowLoadNotice();
 
 })();

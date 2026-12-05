@@ -1,5 +1,7 @@
 # Finish the field layout inside LeadConnector
 
+> **Update (v1.1.0, 2026-12-05):** The page is now multi-destination ("Explore TSS"). The form already has a required *Choose Your Destinations* single dropdown (CRM field `contact.choose_your_destinations`) with all 10 countries, and the page preselects it through the query key `single_dropdown_5cla`. The notes below were written for the earlier Malaysia-only page and are kept for the field-layout steps only.
+
 The landing page now follows the reference: narrow Malaysia banner, a single full-width white form card, matching heading and introduction, lavender divider, and curved bottom decoration. The original live form integration remains intact.
 
 An iframe is a separate website. CSS in the landing page cannot change the fields inside the LeadConnector iframe. The current live form differs from the image: its radio choices are vertical, its name is one Full Name field, the phone country defaults to the US, and its Submit button spans the field width. These settings were not changed remotely.

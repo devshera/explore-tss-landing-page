@@ -27,6 +27,19 @@ a:focus-visible{outline:3px solid #8e56c2;outline-offset:4px;border-radius:3px}
 .application-heading h2 span{color:var(--purple)}
 .application-heading>p{font-size:23px;line-height:1.35;margin-top:5px;letter-spacing:-.1px}
 .application-body{position:relative;z-index:1}
+.destination-picker{margin:22px 0 6px;padding:0;border:0;min-width:0}
+.destination-picker legend{padding:0;font-size:22px;font-weight:700;letter-spacing:-.3px}
+.destination-hint{font-size:14px;color:var(--muted);margin:4px 0 14px}
+.destination-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.destination-option{position:relative;display:block;cursor:pointer}
+.destination-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.destination-card{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 12px;background:#fff;border:1.5px solid var(--border);border-radius:12px;transition:border-color .15s,background-color .15s,box-shadow .15s}
+.destination-code{flex:none;display:grid;place-items:center;min-width:38px;height:38px;padding:0 4px;border-radius:50%;background:#f1eafb;color:var(--purple);font-size:12px;font-weight:700;letter-spacing:.2px}
+.destination-name{font-size:15px;font-weight:600;line-height:1.2}
+.destination-option:hover .destination-card{border-color:#b99be0;background:#faf7ff}
+.destination-option input:focus-visible+.destination-card{outline:3px solid #8e56c2;outline-offset:2px}
+.destination-option input:checked+.destination-card{border-color:var(--purple);background:linear-gradient(#7945c5,#4b2188);color:#fff;box-shadow:0 2px 8px #5825a340}
+.destination-option input:checked+.destination-card .destination-code{background:#fff;color:var(--purple)}
 .form-shell{position:relative;min-height:300px;padding-top:6px}
 .lead-form{display:block;width:100%;height:1138px;min-width:0;border:0;border-radius:10px;background:transparent}
 .form-loading{position:absolute;top:20px;left:0;right:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;padding:20px 10px;background:#fff;color:var(--muted);font-size:13px;pointer-events:none}
@@ -55,6 +68,8 @@ a:focus-visible{outline:3px solid #8e56c2;outline-offset:4px;border-radius:3px}
   .application-card{padding:28px 32px 56px}
   .application-heading h2{font-size:29px}
   .application-heading>p{font-size:19px}
+  .destination-card{flex-direction:column;justify-content:center;gap:4px;text-align:center;padding:8px 6px}
+  .destination-name{font-size:13px}
 }
 @media(max-width:700px){
   .reference-banner{width:calc(100% - 16px);height:calc(185px + var(--banner-overlap));grid-template-columns:110px minmax(0,1fr);align-items:start;background:linear-gradient(100deg,#fff 15%,#f4effb)}
@@ -72,6 +87,11 @@ a:focus-visible{outline:3px solid #8e56c2;outline-offset:4px;border-radius:3px}
   .application-heading{padding-bottom:18px}
   .application-heading h2{font-size:27px;letter-spacing:-.55px;line-height:1.17}
   .application-heading>p{font-size:17px;margin-top:9px;line-height:1.4}
+  .destination-picker legend{font-size:19px}
+  .destination-hint{font-size:13px}
+  .destination-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .destination-card{flex-direction:row;text-align:left;gap:8px;padding:8px 10px}
+  .destination-name{font-size:14px}
   .form-shell{margin-inline:-10px;padding-top:4px}
   .form-help{font-size:9px}
   .privacy-note{font-size:8px}
@@ -87,6 +107,8 @@ a:focus-visible{outline:3px solid #8e56c2;outline-offset:4px;border-radius:3px}
   .banner-copy>p{font-size:16px}
   .benefit-strip{gap:5px;font-size:8.5px}
   .application-card{padding-inline:15px}
+  .destination-name{font-size:13px}
+  .destination-code{min-width:34px;height:34px;font-size:11px}
   .application-heading h2{font-size:24px}
   .application-heading>p{font-size:16px}
 }
