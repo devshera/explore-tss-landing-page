@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.2.1] - 2026-12-05
+
+### Added
+- `integration/leadconnector-resume-dialog.css`: stylesheet for LeadConnector's "Submission in progress - Continue / Start over" dialog, to paste into the Explore TSS form's Custom CSS box in the LeadConnector form builder. It replaces the dark blurred overlay with a soft lavender scrim, gives the dialog a solid white card (LeadConnector sets its background to transparent inline), moves it to the top of the form so it is visible in the tall iframe, and uses TSS purple buttons that stack on phones. Tested on the real dialog inside the landing page iframe at 1280px and 390px.
+
+### Notes
+- This is a LeadConnector-side change: it does not change `dist/`, so the cPanel deploy package is unchanged from 1.2.0.
+- Root cause of the dialog: the form's `enableSaveExitConfirmation` setting is on, and the destination preselect (`single_dropdown_5cla`) is saved as unfinished progress, so the dialog shows on the next visit or when a second destination is picked. Turning that setting off in LeadConnector removes the dialog entirely; the stylesheet is the fallback if it stays on.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added

@@ -42,6 +42,6 @@ Upload the **contents** of `dist/` into the site's `explore-tss/` directory, so 
 - `dist/app.js` — destination picker and prefill, campaign parameters, embed readiness and slow-load fallback.
 - `dist/assets/` — transparent TSS logo (192/64 px), opaque `apple-touch-icon.png` (180 px, also the `og:image`), the decorative `globe.svg`, and `flags/` (10 country flag SVGs from flag-icons, MIT; licence included).
 - `dist/_headers`, `dist/.htaccess` — host security/caching configuration.
-- `integration/` — LeadConnector notes and reference CSS (older, Malaysia-era; see the note at the top of the setup file).
+- `integration/` — LeadConnector notes and CSS. `leadconnector-resume-dialog.css` styles the form's "Submission in progress" dialog (paste into the form's Custom CSS); the older reference CSS and setup notes are from the Malaysia era.
 - `qa/` — earlier Malaysia-version screenshots and verification notes, kept for history.
 - `server.mjs`, `scripts/check.mjs` — preview server and checks.
