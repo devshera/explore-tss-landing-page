@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.1.1] - 2026-12-05
+
+### Changed
+- Transparent TSS logo.  and  are regenerated from the supplied 5001x5000 transparent PNG (RGBA, transparent outside and inside the ring), replacing the old versions that had an opaque white square background. The logo now blends into the banner gradient.
+- Added  (180x180, white background) because iOS fills transparency with black on home-screen icons;  and  now use it so link previews also get a clean opaque logo.
+-  cache-busting added to the logo, favicon and touch-icon URLs so browsers and Cloudflare fetch the new images.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

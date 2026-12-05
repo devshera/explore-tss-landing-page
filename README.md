@@ -40,7 +40,7 @@ Upload the **contents** of `dist/` into the site's `explore-tss/` directory, so 
 - `dist/index.html` — copy, destination picker, metadata, form embed.
 - `dist/styles.css`, `dist/noscript.css` — responsive styling; the second hides the picker when JavaScript is off.
 - `dist/app.js` — destination picker and prefill, campaign parameters, embed readiness and slow-load fallback.
-- `dist/assets/` — TSS logo (192/64 px) and the decorative `globe.svg`.
+- `dist/assets/` — transparent TSS logo (192/64 px), opaque `apple-touch-icon.png` (180 px, also the `og:image`), and the decorative `globe.svg`.
 - `dist/_headers`, `dist/.htaccess` — host security/caching configuration.
 - `integration/` — LeadConnector notes and reference CSS (older, Malaysia-era; see the note at the top of the setup file).
 - `qa/` — earlier Malaysia-version screenshots and verification notes, kept for history.
