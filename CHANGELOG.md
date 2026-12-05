@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.4.1] - 2026-12-05
+
+### Changed
+- Removed the `Strict-Transport-Security` header from `dist/.htaccess` and `dist/_headers`. HSTS applies to the entire tftss.com domain, not just `/explore-tss/`, and the domain currently sends `max-age=0` (HSTS off). Because this `.htaccess` had never been active on the server, uploading it would have silently enabled a one-year domain-wide HSTS. Pre-launch review caught it; the rest of the security headers (CSP, Referrer-Policy, nosniff, Permissions-Policy) are unchanged.
+
 ## [1.4.0] - 2026-12-05
 
 ### Changed

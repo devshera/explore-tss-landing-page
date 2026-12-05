@@ -32,7 +32,7 @@ Upload the **contents** of `dist/` into the site's `explore-tss/` directory, so 
 
 - Static delivery: no server-side endpoint, secrets, dependencies, web fonts, or local lead storage.
 - The iframe is sandboxed to scripts, forms, same-origin and popups. CSP limits scripts to this origin and `link.msgsndr.com`, and frames to `api.leadconnectorhq.com`. No inline scripts or eval.
-- `.htaccess` (Apache) and `_headers` (Cloudflare/Netlify) set CSP, Referrer-Policy, nosniff, Permissions-Policy, HSTS and caching; `.htaccess` also denies dotfiles and `_headers`. Headers only apply if the host enables them — verify on the live URL.
+- `.htaccess` (Apache) and `_headers` (Cloudflare/Netlify) set CSP, Referrer-Policy, nosniff, Permissions-Policy and caching (HSTS is deliberately not set: it applies to the whole tftss.com domain, and the domain currently sends max-age=0); `.htaccess` also denies dotfiles and `_headers`. Headers only apply if the host enables them — verify on the live URL.
 - The local preview server binds to `127.0.0.1`, serves only `dist/`, and accepts GET/HEAD only.
 - Do not add guaranteed-admission or visa-approval claims, rankings, costs or per-country statistics unless TSS supplies and approves them.
 
