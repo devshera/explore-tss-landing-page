@@ -5,6 +5,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) · Versioning: 
 
 Release rule: every change gets a CHANGELOG entry, a `package.json` version bump, a commit, an annotated tag `vX.Y.Z`, and a push of `main` plus the tag. Bump the `?v=` cache-busting string on `styles.css` / `app.js` in `dist/index.html` whenever either file changes.
 
+## [1.5.0] - 2026-12-06
+
+### Added
+- Google Analytics 4 (`G-4908LSB9WV`) and Meta Pixel (`2163704747896140`), supplied by TSS, in the new external file `dist/tracking.js` (the CSP forbids inline scripts, so nothing is inline). Vendor scripts load after the window `load` event, in idle time, so they never delay first paint; Lighthouse impact is noted below.
+- Events: `page_view` / `PageView` once per visit; `select_destination` / custom `SelectDestination` with the destination name when a country card is picked; `generate_lead` / `Lead` once per page view when LeadConnector reports a saved submission. Only the destination name is ever sent: no names, emails or phone numbers.
+- The lead signal is the `["set-sticky-contacts","_ud",...]` message the form posts to the parent page only after a successful submit. `app.js` uses it purely as a trigger and never reads the payload (which contains the visitor's details). The look-alike `embedded_iframe_*` message also arrives at load time, so it is deliberately ignored.
+- Picking a second destination reloads the page (see 1.3.0). That reload is flagged in `sessionStorage` so it is not counted as a second visit, and the reload waits 250 ms so the event beacons can leave first.
+- Meta Pixel `<noscript>` image fallback.
+- Privacy note now discloses Google Analytics and the Meta Pixel and links to https://tftss.com/privacy.html and https://tftss.com/terms.html (both return 200). Its text is 12px (was 9px/8px, too small to read).
+- `scripts/check.mjs`: asserts the two IDs, no inline scripts, the lead trigger, the tracker hosts in the CSP and that `.htaccess` and `_headers` carry the identical CSP.
+
+### Changed
+- CSP (`.htaccess` and `_headers`) widened for the trackers only: `script-src` + googletagmanager.com and connect.facebook.net; `connect-src` + Google Analytics/Tag Manager/DoubleClick and facebook.com; `img-src` + the same beacon hosts. `frame-src`, `object-src`, `base-uri`, `form-action`, `frame-ancestors` unchanged; still no inline scripts or eval.
+- Cache-busting strings bumped to `?v=1.5.0`.
+
+### Notes
+- Tested in headless Chrome against the local server with beacons intercepted: one page_view on load, none after a picker reload, one select_destination per pick, generate_lead exactly once per page view and not on the load-time or height messages, no visitor details in any beacon, 0 CSP violations, 0 page errors. For Meta the Pixel's internal event counter was checked (PageView 1, SelectDestination 2, none on reload, Lead 1 and no duplicate); a Lighthouse run also captured a real `PageView` beacon to facebook.com for the Pixel ID. Lighthouse (local, v1.5.0): performance mobile 96 / desktop 98 (unchanged), accessibility 100, SEO 100, Best Practices 77 (was 100): the only cause is Meta's own third-party cookie `fr` (set by facebook.com/tr), which comes with any Meta Pixel and cannot be removed from this page. **Not verified:** a real submission from the credentialless form frame. Send one clearly labelled test lead from Chrome and confirm `Lead` / `generate_lead` in Meta Test Events and GA4 DebugView.
+- No consent banner: both trackers run for every visitor. Visitors from the UK, Hungary and Cyprus may require opt-in consent under GDPR/PECR. This is a business/legal decision for TSS and is still open.
+- The trackers set first-party cookies on tftss.com (`_ga*`, `_fbp`). The README previously said no pixel cookie was created; that no longer holds.
+
 ## [1.4.1] - 2026-12-05
 
 ### Changed

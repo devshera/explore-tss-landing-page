@@ -2,7 +2,7 @@ Options -Indexes
 DirectoryIndex index.html
 
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://link.msgsndr.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://stcdn.leadconnectorhq.com https://images.leadconnectorhq.com; font-src 'self'; connect-src 'self' https://*.leadconnectorhq.com https://*.msgsndr.com; frame-src https://api.leadconnectorhq.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.leadconnectorhq.com; frame-ancestors 'self' https://tftss.com https://www.tftss.com"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://link.msgsndr.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://stcdn.leadconnectorhq.com https://images.leadconnectorhq.com https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; font-src 'self'; connect-src 'self' https://*.leadconnectorhq.com https://*.msgsndr.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://api.leadconnectorhq.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.leadconnectorhq.com; frame-ancestors 'self' https://tftss.com https://www.tftss.com"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

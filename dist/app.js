@@ -41,6 +41,9 @@
   // destination in the form's own dropdown.
   const canPreselect = 'credentialless' in HTMLIFrameElement.prototype && form.hasAttribute('credentialless');
   let loadedWithDestination = false;
+  let currentDestination = '';
+  let leadSent = false;
+  const track = () => window.tssTrack || { destination() {}, lead() {}, markReload() {} };
 
   function urlFor(label) {
     const url = new URL(baseUrl);
@@ -62,7 +65,9 @@
   function reloadPageWith(option) {
     const params = new URLSearchParams(window.location.search);
     params.set('destination', option.value);
-    window.location.assign(`${window.location.pathname}?${params.toString()}#destination-picker`);
+    track().markReload(); // the reload is not a new visit
+    // Give the analytics beacons a moment to leave before the page unloads.
+    window.setTimeout(() => window.location.assign(`${window.location.pathname}?${params.toString()}#destination-picker`), 250);
   }
 
   function applyInitial(option) {
@@ -71,10 +76,13 @@
     directLink.href = url;
     if (url !== form.src) form.src = url;
     loadedWithDestination = Boolean(option && canPreselect);
+    currentDestination = option ? option.dataset.label : '';
   }
 
   function choose(option) {
     hint.textContent = describe(option);
+    currentDestination = option.dataset.label;
+    track().destination(option.dataset.label);
     if (!canPreselect) { showForm(); return; }
     if (loadedWithDestination) { reloadPageWith(option); return; }
     const url = urlFor(option.dataset.label);
@@ -116,6 +124,13 @@
   // real handshake instead of claiming that the form is ready on load alone.
   window.addEventListener('message', (event) => {
     if (event.origin !== formOrigin || event.source !== form.contentWindow) return;
+    // A real, successful submission: LeadConnector posts ["set-sticky-contacts", "_ud", <contact JSON>, ...]
+    // only after the lead is saved. The payload holds the visitor's details, so it is used purely as a
+    // signal and is never read or forwarded.
+    if (Array.isArray(event.data) && event.data[0] === 'set-sticky-contacts' && event.data[1] === '_ud' && !leadSent) {
+      leadSent = true;
+      track().lead(currentDestination);
+    }
     if (Array.isArray(event.data) && ['iframeLoaded', 'fetch-query-params'].includes(event.data[0])) markReady();
     if (typeof event.data === 'string' && event.data.startsWith('[iFrameSizer]')) markReady();
   });

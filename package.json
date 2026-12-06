@@ -1,12 +1,12 @@
 {
   "name": "explore-tss-landing-page",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "description": "Fast, responsive multi-destination study-abroad landing page for Transfotech Student Services",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check dist/app.js && node scripts/check.mjs"
+    "check": "node --check server.mjs && node --check dist/app.js && node --check dist/tracking.js && node scripts/check.mjs"
   },
   "engines": { "node": ">=20" }
 }
